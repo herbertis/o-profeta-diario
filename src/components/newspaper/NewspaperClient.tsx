@@ -543,9 +543,10 @@ export function NewspaperClient({
             </section>
           ) : (
             /* AUTHENTIC BROADSHEET FRONT PAGE GRID */
+            <div className="space-y-8">
             <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
               {/* LEFT / MAIN BROADSHEET AREA */}
-              <div className="space-y-7 lg:col-span-8 xl:col-span-9">
+              <div className="flex flex-col justify-between space-y-7 lg:col-span-8 xl:col-span-9">
                 {/* 1. HERO MANCHETE */}
                 {heroArticle && (
                   <motion.section
@@ -787,7 +788,7 @@ export function NewspaperClient({
                         setSelectedArticle(art);
                       }
                     }}
-                    className="group grid cursor-pointer grid-cols-1 items-center gap-6 border-b-2 border-[var(--rule)] pb-7 md:grid-cols-12"
+                    className="group grid cursor-pointer grid-cols-1 items-center gap-6 pb-2 md:grid-cols-12"
                   >
                     <div className="md:col-span-5">
                       <div className="mb-3 flex items-center gap-2.5">
@@ -833,39 +834,11 @@ export function NewspaperClient({
                   </section>
                 ))}
 
-                {/* 5. INLINE OWL POST CLIPPING COUPON */}
-                <section className="relative overflow-hidden border-2 border-dashed border-[var(--rule)] bg-[var(--paper-surface)]/80 p-5 sm:p-7">
-                  <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-                    <div className="max-w-xl">
-                      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--crimson)] font-meta">
-                        <Mail className="h-3.5 w-3.5" /> Recorte Oficial • Correio Coruja
-                      </p>
-                      <h3 className="mt-1 font-masthead text-2xl font-black text-[var(--ink)] sm:text-3xl">
-                        Receba O Profeta Diário Sempre Atualizado
-                      </h3>
-                      <p className="mt-1.5 text-base leading-snug text-[var(--ink-soft)] font-body">
-                        Cadastre seu nome e sua Casa de Hogwarts para receber as
-                        novas edições, descobertas do Ministério e boletins
-                        urgentes direto por coruja.
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSubscribe()}
-                      className="wax-seal shrink-0 cursor-pointer border border-amber-300/60 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-100 transition-transform hover:scale-[1.03] font-meta"
-                    >
-                      ✦ Assinar Agora ✦
-                    </button>
-                  </div>
-                </section>
-
-                {/* 6. WIZARDING SPONSORS, DIAGON ALLEY ADS & PUBLIC AGENCIES */}
-                <WizardingSponsorsSection />
               </div>
 
               {/* RIGHT SIDEBAR — MEMORIAL DOS GRANDES NOMES & HISTÓRIA BRUXA */}
-              <aside className="border-t-2 border-[var(--rule)] pt-7 lg:col-span-4 lg:border-l-2 lg:border-t-0 lg:pl-6 lg:pt-0 xl:col-span-3">
+              <aside className="flex flex-col justify-between border-t-2 border-[var(--rule)] pt-7 lg:col-span-4 lg:border-l-2 lg:border-t-0 lg:pl-6 lg:pt-0 xl:col-span-3">
+                <div>
                 <div className="mb-4 border-b-2 border-[var(--rule)] pb-3 text-center">
                   <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[var(--crimson)] font-meta">
                     ✦ Memorial Histórico ✦
@@ -925,10 +898,45 @@ export function NewspaperClient({
                     onSelect={setSelectedArticle}
                   />
                 )}
+                </div>
 
                 {/* Wizarding Recipe & Newspaper Comic Strip */}
                 <SidebarExtras />
               </aside>
+            </div>
+
+            {/* FULL-WIDTH BROADSHEET LOWER BAND (Closes Both Columns Flush — Zero Empty Space!) */}
+            <div className="double-rule-top space-y-8 pt-8">
+              {/* 5. FULL-WIDTH OWL POST CLIPPING COUPON */}
+              <section className="relative overflow-hidden border-2 border-dashed border-[var(--rule)] bg-[var(--paper-surface)]/80 p-5 sm:p-7">
+                <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+                  <div className="max-w-2xl">
+                    <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--crimson)] font-meta">
+                      <Mail className="h-3.5 w-3.5" /> Recorte Oficial • Correio Coruja
+                    </p>
+                    <h3 className="mt-1 font-masthead text-2xl font-black text-[var(--ink)] sm:text-3xl">
+                      Receba O Profeta Diário Sempre Atualizado
+                    </h3>
+                    <p className="mt-1.5 text-base leading-snug text-[var(--ink-soft)] font-body">
+                      Cadastre seu nome e sua Casa de Hogwarts para receber as
+                      novas edições, descobertas do Ministério e boletins
+                      urgentes direto por coruja.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleOpenSubscribe()}
+                    className="wax-seal shrink-0 cursor-pointer border border-amber-300/60 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-100 transition-transform hover:scale-[1.03] font-meta"
+                  >
+                    ✦ Assinar Agora ✦
+                  </button>
+                </div>
+              </section>
+
+              {/* 6. FULL-WIDTH WIZARDING SPONSORS, DIAGON ALLEY ADS & PUBLIC AGENCIES */}
+              <WizardingSponsorsSection />
+            </div>
             </div>
           )}
 
