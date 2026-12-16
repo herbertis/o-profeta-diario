@@ -5,6 +5,8 @@
 /.next/
 /out/
 /.pages-build/
+/.teaser-build/
+/teaser-dist/
 
 # Production
 /build
