@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ShieldAlert } from "lucide-react";
 import type { ArticleDTO } from "@/types/newspaper";
+import { withBasePath } from "@/lib/assets";
 
 interface WantedPosterCardProps {
   article: ArticleDTO;
@@ -43,7 +44,7 @@ export function WantedPosterCard({ article, onSelect }: WantedPosterCardProps) {
         <div className="relative aspect-[3/4] w-full overflow-hidden">
           {article.imageUrl && (
             <img
-              src={article.imageUrl}
+              src={withBasePath(article.imageUrl)}
               alt={article.title}
               className="newspaper-photo h-full w-full object-cover object-top"
             />

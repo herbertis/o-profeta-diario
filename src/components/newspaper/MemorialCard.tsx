@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Award, Flame, Sparkles, Wand2 } from "lucide-react";
 import type { ArticleDTO } from "@/types/newspaper";
+import { withBasePath } from "@/lib/assets";
 
 interface MemorialCardProps {
   article: ArticleDTO;
@@ -151,7 +152,7 @@ export function MemorialCard({ article, onSelect }: MemorialCardProps) {
           >
             <div className="relative aspect-[4/4.4] overflow-hidden rounded-t-full bg-black">
               <img
-                src={article.imageUrl}
+                src={withBasePath(article.imageUrl)}
                 alt={article.title}
                 className="newspaper-photo photo-enchanted-motion h-full w-full object-cover object-top"
               />

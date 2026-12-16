@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Feather, Sparkles, X } from "lucide-react";
+import { withBasePath } from "@/lib/assets";
 
 interface HogwartsWelcomeModalProps {
   open: boolean;
@@ -78,7 +79,7 @@ export function HogwartsWelcomeModal({
                 <span className="h-px w-10 bg-[#8b6324]/60" />
                 <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#8b6324] bg-[#fbf3de] p-2 shadow-inner">
                   <img
-                    src="/media/icon-harry-potter.webp"
+                    src={withBasePath("/media/icon-harry-potter.webp")}
                     alt="Brasão Encantado"
                     className="h-11 w-11 object-contain sepia-[0.35] contrast-125"
                   />

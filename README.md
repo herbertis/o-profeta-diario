@@ -1,64 +1,45 @@
-# 📰 O Profeta Diário — Edição Digital de Produção
+# 📰 O Profeta Diário — Edição Digital Encantada
 
-Aplicação **Full-Stack em produção** inspirada no icônico jornal mágico **O Profeta Diário** do universo de Harry Potter, construída com **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion** e **Prisma ORM**.
+> *“A Voz Oficial do Mundo Bruxo — Agora em uma experiência digital interativa feita de fã para fã.”*
 
----
-
-## ✨ Recursos Principais
-
-### 🪄 Experiência Editorial Mágica (Desktop, Tablet e Mobile)
-- **Layout Broadsheet Autêntico**: Manchete principal, capitulares góticas (*drop caps*), colunas de leitura justificadas, molduras fotográficas vintage com revelação de cor ao passar o mouse e selo **Foto Encantada** para GIFs em movimento.
-- **Modo Lumos / Nox**: Alternância fluida entre pergaminho envelhecido à luz do dia (**Lumos**) e edição noturna à luz de velas com tinta dourada (**Nox**).
-- **Efeitos Mágicos Interativos**:
-  - Partículas douradas flutuantes em Canvas de alta performance.
-  - **Varinha Lumos** opcional que acompanha o cursor com brilho dourado e faíscas ao clicar.
-  - **Pomo de Ouro** voador interativo (easter egg capturável no cabeçalho).
-  - Faixa animada **Coruja Urgente** (Boletim do Ministério da Magia).
-  - **Bilhete Dourado do Expresso de Hogwarts** com efeito de brilho metálico (*shimmer*) e bordas perfuradas.
-  - **Cartaz "PROCURADA" de Azkaban** com runas giratórias e fotografia animada.
-- **Leitor de Pergaminho Expandido**: Clique em qualquer matéria da capa para abrir o texto completo em um modal editorial imersivo com compartilhamento.
-
-### 🦉 Modal de Assinantes — Correio Coruja
-- Modal temático de envelope selado com cera vermelha para assinatura de notícias atualizadas.
-- Seleção de **Casa de Hogwarts**, **Horário da Coruja** e **Frequência de envio**.
-- Persistência real no banco de dados com geração automática de **Certificado Oficial Numerado** (`PD-2026-XXXX`).
-
-### 🏛️ Back-end API + Painel Admin (`/admin`)
-- Autenticação segura com senha criptografada (`scrypt`) e cookie `HttpOnly` assinado (`HMAC-SHA256`).
-- **CRUD Completo de Matérias**: Crie, edite, publique/despublique, escolha a posição editorial na página (`HERO`, `FEATURED`, `PROMO_TICKET`, `GRID_SMALL`, `WIDE_FEATURE`, `SIDEBAR_MAIN`, `SIDEBAR_ITEM`, `SIDEBAR_WANTED`).
-- **Upload de Imagens e GIFs Animados**: Envio direto para `/api/upload` (JPG, PNG, WEBP, AVIF e GIF até 10MB) + **Acervo de Mídia** integrado.
-- **Gerenciador de Edições**: Atualize número da edição, data, clima mágico, preço em Nuques e texto do boletim urgente, ou crie novas edições e troque qual está no ar com 1 clique.
-- **Gestão de Assinantes**: Listagem pesquisável + exportação em **CSV**.
+🔗 **Acesse o jornal online:** https://herbertis.github.io/o-profeta-diario/
 
 ---
 
-## 🚀 Como Rodar Localmente
+## ✨ A Ideia do Projeto
 
-```bash
-# 1. Instalar dependências
-npm install
+**O Profeta Diário** é um projeto independente criado **de fã para fã**, nascido da vontade de transformar a leitura de um jornal digital em uma experiência verdadeiramente mágica e nostálgica.
 
-# 2. Configurar banco de dados e popular conteúdo inicial (seed)
-npm run setup
-
-# 3. Iniciar servidor de desenvolvimento
-npm run dev
-```
-
-Acesse:
-- **Jornal ao vivo**: `http://localhost:3000`
-- **Painel Admin (Redação)**: `http://localhost:3000/admin`
-
-### Credenciais Iniciais do Admin (configuráveis em `.env`)
-- **E-mail**: `admin@profetadiario.com`
-- **Senha**: `Alohomora2026!`
+Mais do que uma réplica visual, o jornal imagina a **Nova Era do Mundo Bruxo** anos após os grandes acontecimentos de Hogwarts — acompanhando os próximos capítulos de novos e antigos bruxos em um universo vivo, criativo e divertido. Não segue publicações oficiais nem possui vínculo com marcas registradas: foi feito para qualquer fã se sentir como um bruxo recebendo sua edição matutina pelo Correio Coruja.
 
 ---
 
-## 🌐 Deploy em Produção (PostgreSQL)
+## 🪄 O que você encontra no Jornal
 
-Por padrão o projeto usa **SQLite** (`prisma/dev.db`) para funcionar imediatamente sem setup externo. Para usar **PostgreSQL** (Neon, Supabase, Railway, RDS) em produção:
+- **Carta de Boas-Vindas de Hogwarts**: envelope encantado com selo de cera escarlate que se abre na primeira visita.
+- **Diagramação Editorial de Broadsheet**: manchetes clássicas, capitulares góticas (*drop caps*), colunas de leitura fluidas e adaptação completa para desktop, tablet e celular.
+- **Fotografias Encantadas em Movimento**: imagens animadas com moldura vintage e revelação de cor ao interagir.
+- **Modo Lumos & Nox**: alterne entre o pergaminho envelhecido à luz do dia (**Lumos**) e a leitura noturna à luz de velas com tinta dourada (**Nox**).
+- **Efeitos Mágicos Interativos**: partículas douradas flutuantes, **Varinha Lumos** no cursor, boletim animado **Coruja Urgente** e um **Pomo de Ouro** capturável escondido na página.
+- **Dinâmica das 4 Casas de Hogwarts**: escolha entre **Grifinória**, **Sonserina**, **Corvinal** e **Lufa-Lufa** (ou deixe o **Chapéu Seletor** escolher!) para transformar as cores do jornal, acompanhar a Taça das Casas e ler o boletim exclusivo de cada Sala Comunal.
+- **Memorial dos Grandes Nomes da História**: tributo celestial com estrelas cintilantes e homenagem interativa de erguer a varinha (*Lumos*).
+- **Bilhete Dourado do Expresso de Hogwarts (Plataforma 9¾)**: cartão colecionável em carmesim e ouro metálico.
+- **Culinária & Entretenimento Bruxo**: recorte interativo da receita de *Cerveja Amanteigada do Três Vassouras* e tirinhas de quadrinho originais.
+- **Modal de Assinantes — Correio Coruja**: cadastre sua Casa de Hogwarts para gerar seu Certificado Oficial Selado e desbloquear o boletim da sua Casa.
+- **Privacidade & Cookies (LGPD)**: banner transparente de preferências e página dedicada de Política de Privacidade.
 
-1. Em `prisma/schema.prisma`, altere `provider = "sqlite"` para `provider = "postgresql"`.
-2. Defina `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` nas variáveis de ambiente da sua hospedagem.
-3. Execute `npx prisma db push && npm run db:seed` e `npm run build`.
+---
+
+## 🛠 Tecnologias Utilizadas
+
+- **Next.js (App Router)** — Framework React moderno para renderização e otimização de performance
+- **React 19 & TypeScript** — Componentização tipada, segura e escalável
+- **Tailwind CSS** — Estilização responsiva e design system editorial customizado
+- **Framer Motion** — Animações fluidas, transições mágicas e micro-interações
+- **Prisma ORM** — Modelagem e persistência estruturada de edições, matérias e assinantes
+- **Zod** — Validação tipada de formulários e dados
+- **Lucide React & Google Fonts** — Iconografia e tipografia clássica (*Playfair Display*, *EB Garamond*, *Cinzel* e *UnifrakturMaguntia*)
+
+---
+
+*Projeto independente de portfólio e entretenimento, criado por fãs sem vínculo com publicações oficiais.*

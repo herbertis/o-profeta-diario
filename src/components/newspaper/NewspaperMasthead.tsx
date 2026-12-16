@@ -13,6 +13,7 @@ import {
   Wand2,
 } from "lucide-react";
 import type { EditionDTO } from "@/types/newspaper";
+import { withBasePath } from "@/lib/assets";
 
 interface NewspaperMastheadProps {
   edition: EditionDTO;
@@ -167,7 +168,7 @@ export function NewspaperMasthead({
           className="flex items-center justify-center gap-3 sm:gap-6 md:gap-8"
         >
           <img
-            src="/media/icon-harry-potter.webp"
+            src={withBasePath("/media/icon-harry-potter.webp")}
             alt="Brasão Mágico"
             className={`hidden h-14 w-14 object-contain transition-all duration-500 sm:block md:h-20 md:w-20 ${
               isNox ? "invert sepia brightness-90" : "sepia-[0.4] contrast-125"
@@ -184,7 +185,7 @@ export function NewspaperMasthead({
           </div>
 
           <img
-            src="/media/icon-harry-potter.webp"
+            src={withBasePath("/media/icon-harry-potter.webp")}
             alt="Brasão Mágico Espelhado"
             className={`hidden h-14 w-14 -scale-x-100 object-contain transition-all duration-500 sm:block md:h-20 md:w-20 ${
               isNox ? "invert sepia brightness-90" : "sepia-[0.4] contrast-125"

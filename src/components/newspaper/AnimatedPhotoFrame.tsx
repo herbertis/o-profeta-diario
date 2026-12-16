@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Sparkles } from "lucide-react";
+import { withBasePath } from "@/lib/assets";
 
 interface AnimatedPhotoFrameProps {
   src: string;
@@ -27,7 +28,7 @@ export function AnimatedPhotoFrame({
         {/* Inner antique plate border */}
         <div className="relative h-full w-full overflow-hidden border border-[var(--gold)]/60">
           <img
-            src={src}
+            src={withBasePath(src)}
             alt={alt}
             loading="lazy"
             className={`newspaper-photo h-full w-full object-cover ${
