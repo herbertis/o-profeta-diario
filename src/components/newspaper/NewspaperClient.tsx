@@ -20,6 +20,7 @@ import { WantedPosterCard } from "./WantedPosterCard";
 import { MemorialCard } from "./MemorialCard";
 import { HogwartsHouseHub } from "./HogwartsHouseHub";
 import { SidebarExtras } from "./SidebarExtras";
+import { WizardingSponsorsSection } from "./WizardingSponsorsSection";
 import { SubscribeModal } from "./SubscribeModal";
 import { ArticleReaderModal } from "./ArticleReaderModal";
 import { HogwartsWelcomeModal } from "./HogwartsWelcomeModal";
@@ -851,13 +852,16 @@ export function NewspaperClient({
 
                     <button
                       type="button"
-                      onClick={() => setSubscribeOpen(true)}
+                      onClick={() => handleOpenSubscribe()}
                       className="wax-seal shrink-0 cursor-pointer border border-amber-300/60 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-100 transition-transform hover:scale-[1.03] font-meta"
                     >
                       ✦ Assinar Agora ✦
                     </button>
                   </div>
                 </section>
+
+                {/* 6. WIZARDING SPONSORS, DIAGON ALLEY ADS & PUBLIC AGENCIES */}
+                <WizardingSponsorsSection />
               </div>
 
               {/* RIGHT SIDEBAR — MEMORIAL DOS GRANDES NOMES & HISTÓRIA BRUXA */}
