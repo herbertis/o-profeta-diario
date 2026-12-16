@@ -83,6 +83,29 @@ export function SubscribeModal({
     setSubmitting(true);
 
     try {
+      // Static build (GitHub Pages) seals subscription gracefully client-side
+      if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+        await new Promise((r) => setTimeout(r, 450));
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        const certificateCode = `PD-${new Date().getFullYear()}-${randomCode}`;
+        const existingRaw = localStorage.getItem("profeta_static_subscriber");
+        const already = Boolean(existingRaw);
+        localStorage.setItem(
+          "profeta_static_subscriber",
+          JSON.stringify({ name, email, house, owlDeliveryTime, frequency, certificateCode })
+        );
+        setResult({
+          certificateCode,
+          name,
+          house,
+          owlDeliveryTime,
+          message:
+            "Coruja despachada! Sua assinatura encantada foi selada oficialmente.",
+        });
+        onSuccess?.(already ? 0 : 1, house);
+        return;
+      }
+
       const res = await fetch("/api/subscribers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

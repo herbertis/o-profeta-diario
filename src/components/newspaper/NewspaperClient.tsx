@@ -33,6 +33,7 @@ import {
   mapHouseNameToKey,
   type HouseKey,
 } from "@/lib/houses";
+import { withBasePath } from "@/lib/assets";
 
 interface NewspaperClientProps {
   initialEdition: EditionDTO | null;
@@ -790,7 +791,7 @@ export function NewspaperClient({
                     <div className="md:col-span-5">
                       <div className="mb-3 flex items-center gap-2.5">
                         <img
-                          src="/media/icon-harry-potter.webp"
+                          src={withBasePath("/media/icon-harry-potter.webp")}
                           alt="Selo Profeta"
                           className={`h-10 w-10 object-contain ${
                             isNox ? "invert sepia" : "sepia-[0.4]"
